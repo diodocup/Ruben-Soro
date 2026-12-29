@@ -11,6 +11,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://rubensoro.es/toyolink/privacidad/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://rubensoro.es/privacidad.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
