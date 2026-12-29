@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToyoLink · La app para la Toyota RAV4 híbrida enchufable</title>
+<meta name="description" content="ToyoLink lee tu Toyota RAV4 PHEV por OBD, enseña sus datos en el móvil y en Android Auto y calcula cuándo conviene ir en eléctrico y cuándo en híbrido. Próximamente en Google Play.">
+<link rel="canonical" href="https://rubensoro.es/toyolink/">
+<meta name="theme-color" content="#05080c">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="ToyoLink · Cuándo en eléctrico. Cuándo en híbrido.">
+<meta property="og:description" content="La app Android para la RAV4 híbrida enchufable: datos en vivo en Android Auto y un plan EV/HV para cada viaje.">
+<meta property="og:url" content="https://rubensoro.es/toyolink/">
+<meta property="og:image" content="https://rubensoro.es/toyolink/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La pantalla Plan de ToyoLink, con los tramos en eléctrico y en híbrido de un viaje.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"ToyoLink","operatingSystem":"Android 8 o superior","applicationCategory":"TravelApplication","inLanguage":"es","url":"https://rubensoro.es/toyolink/","image":"https://rubensoro.es/toyolink/assets/og.jpg","description":"App para la Toyota RAV4 híbrida enchufable: datos del coche en vivo por OBD, en el móvil y en Android Auto, y planificador de tramos en eléctrico y en híbrido.","author":{"@type":"Person","name":"Rubén Soro","url":"https://rubensoro.es/"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="ToyoLink, inicio"><img src="assets/icono.svg" width="36" height="36" alt=""><span>TOYO<span>LINK</span></span></a>
+  <nav class="site-nav" aria-label="Secciones">
+    <a href="#idea">La idea</a><a href="#pantallas">Pantallas</a><a href="#plan">Planificador</a><a href="#ruta">En ruta</a><a href="#necesitas">Qué necesitas</a><a href="#preguntas">Preguntas</a>
+  </nav>
+  <span class="pill">Próximamente</span>
+</header>
+
+<main id="contenido">
+<section class="hero" id="inicio">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">App Android para la Toyota RAV4 híbrida enchufable</p>
+      <h1>Cuándo&nbsp;en <span class="ev">eléctrico.</span> Cuándo&nbsp;en <span class="hv">híbrido.</span></h1>
+      <p class="lede">ToyoLink lee tu coche mientras conduces, te enseña lo que el cuadro no cuenta y calcula en qué tramos de cada viaje conviene gastar la batería.</p>
+      <div class="actions">
+        <a class="button primary" href="#pantallas">Ver las pantallas</a>
+        <a class="button secondary" href="#idea">Cómo funciona</a>
+      </div>
+      <p class="soon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4dabff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próximamente en Google Play</p>
+    </div>
+    <div class="stage">
+      <div class="screen">
+        <video id="flujo" src="assets/flujo.mp4" poster="assets/flujo.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Pantalla Flujo en movimiento: la energía pasa de la batería a las ruedas, arranca el motor de gasolina y, al frenar, la energía vuelve a la batería."></video>
+      </div>
+      <div class="phone"><img src="assets/movil-plan.webp" width="780" height="1688" alt="ToyoLink en el móvil, con el plan de un viaje de Málaga a Ronda."></div>
+      <p class="cap"><span>La pantalla Flujo: por dónde va la energía en cada momento.</span><button class="play" id="play" type="button" aria-label="Pausar la animación"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button></p>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="idea">
+  <div class="inner">
+    <div class="head"><b>01</b><span>La idea</span><span class="road" style="--a:4;--b:6" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="split">
+      <h2>La batería no llega para todo. Elige dónde gastarla.</h2>
+      <p>En un viaje largo, si no tocas nada, el coche gasta primero la batería y luego tira de gasolina. No siempre es lo mejor: cada modo rinde más en unos tramos que en otros. ToyoLink reparte la batería por la ruta para gastar menos.</p>
+    </div>
+    <div class="card trip" data-plan="1" id="viaje">
+      <div class="trip-top">
+        <p>Málaga → Ronda · 94 km · autovía y puerto</p>
+        <div class="seg" role="group" aria-label="Comparar el reparto de la batería"><button type="button" data-p="0" aria-pressed="false">Batería primero</button><button type="button" data-p="1" aria-pressed="true">Con ToyoLink</button></div>
+      </div>
+      <svg class="profile" viewBox="0 0 1000 170" preserveAspectRatio="none" role="img" aria-label="Perfil de altitud del viaje: autovía junto al mar los primeros 60 km y después un puerto de montaña hasta unos mil metros." style="height:clamp(120px,16vw,180px)"><defs><linearGradient id="g0"><stop offset="0.0000" stop-color="#3ddc97"/><stop offset="0.4287" stop-color="#3ddc97"/><stop offset="0.4287" stop-color="#ffb020"/><stop offset="1.0000" stop-color="#ffb020"/></linearGradient><linearGradient id="g1"><stop offset="0.0000" stop-color="#3ddc97"/><stop offset="0.0823" stop-color="#3ddc97"/><stop offset="0.0823" stop-color="#ffb020"/><stop offset="0.6886" stop-color="#ffb020"/><stop offset="0.6886" stop-color="#3ddc97"/><stop offset="1.0000" stop-color="#3ddc97"/></linearGradient></defs><g class="p0"><path d="M0,170 L0.0,162.6 L5.6,162.0 L10.9,163.3 L16.2,163.2 L21.6,162.3 L27.0,161.4 L32.5,162.3 L37.8,163.0 L43.5,161.8 L49.1,161.0 L54.4,160.7 L59.9,161.4 L65.7,162.1 L71.5,162.1 L77.2,159.9 L82.8,158.2 L88.4,157.2 L94.2,156.7 L99.7,156.5 L105.8,156.4 L111.5,156.0 L116.9,155.5 L122.4,154.6 L128.4,153.3 L133.9,151.7 L139.5,150.3 L145.2,149.9 L150.5,150.0 L156.2,150.1 L162.1,149.8 L167.9,148.9 L173.9,147.9 L179.3,146.9 L185.3,145.8 L191.2,145.1 L196.7,144.9 L202.0,145.0 L207.6,145.1 L212.9,145.8 L218.2,146.6 L224.0,146.9 L229.6,147.2 L234.9,147.5 L240.4,148.2 L246.6,149.4 L252.2,150.8 L257.9,152.3 L264.2,153.5 L269.7,154.2 L275.9,154.7 L281.6,155.0 L287.0,154.8 L292.4,154.9 L297.7,155.4 L303.7,156.3 L309.6,157.2 L315.1,157.6 L320.8,157.4 L326.0,157.0 L332.1,156.5 L338.0,156.3 L343.3,156.5 L349.3,157.3 L355.0,157.9 L360.5,158.2 L366.1,158.2 L371.5,157.5 L377.1,156.7 L382.5,156.1 L388.3,155.7 L393.9,155.5 L400.1,155.7 L406.0,156.1 L411.4,156.5 L417.2,156.7 L423.0,156.7 L428.6,156.4 L434.5,155.7 L440.3,154.8 L446.7,154.1 L452.6,153.8 L459.0,153.8 L465.5,154.1 L471.7,154.4 L477.8,154.7 L484.1,154.9 L489.4,154.8 L494.9,154.5 L500.6,154.0 L506.1,153.5 L512.4,152.8 L518.0,152.2 L524.2,151.8 L530.3,152.2 L535.8,153.0 L541.3,153.9 L547.4,154.9 L552.9,155.5 L558.4,155.6 L564.7,155.5 L570.6,155.3 L576.6,155.2 L582.2,155.4 L588.1,156.0 L593.5,156.9 L599.0,158.0 L604.7,158.9 L610.5,159.4 L616.1,158.8 L621.7,157.9 L627.5,158.0 L632.9,159.1 L638.6,160.3 L644.2,160.2 L649.5,159.4 L655.2,156.3 L660.6,153.4 L666.4,150.9 L672.0,148.0 L677.7,144.2 L683.5,140.1 L689.0,136.5 L694.3,133.9 L700.0,130.6 L705.4,125.3 L711.1,119.3 L716.5,112.1 L721.9,106.0 L727.5,101.0 L733.0,94.9 L738.3,88.6 L743.8,82.6 L749.4,77.5 L755.3,73.1 L760.6,69.2 L766.1,64.7 L771.5,59.5 L777.0,54.0 L782.7,48.2 L788.3,43.3 L793.9,41.0 L799.6,38.2 L805.5,34.7 L811.1,30.3 L816.7,26.2 L822.2,23.5 L827.6,21.1 L833.0,18.0 L838.3,18.2 L844.0,18.3 L849.3,19.0 L854.6,20.5 L860.1,22.4 L865.6,23.8 L871.3,24.2 L877.0,24.2 L882.9,24.8 L888.3,26.8 L893.8,29.3 L899.6,31.7 L905.0,33.3 L910.3,34.3 L916.2,35.2 L921.9,36.3 L927.4,38.0 L932.7,40.4 L938.4,43.2 L943.7,45.2 L949.2,46.3 L954.8,47.1 L960.2,48.7 L965.8,51.7 L971.2,54.9 L976.6,56.9 L981.9,57.4 L987.3,58.1 L992.6,59.7 L998.0,58.3 L1000.0,59.5 L1000,170Z" fill="url(#g0)" opacity=".3"/><path d="M0.0,162.6 L5.6,162.0 L10.9,163.3 L16.2,163.2 L21.6,162.3 L27.0,161.4 L32.5,162.3 L37.8,163.0 L43.5,161.8 L49.1,161.0 L54.4,160.7 L59.9,161.4 L65.7,162.1 L71.5,162.1 L77.2,159.9 L82.8,158.2 L88.4,157.2 L94.2,156.7 L99.7,156.5 L105.8,156.4 L111.5,156.0 L116.9,155.5 L122.4,154.6 L128.4,153.3 L133.9,151.7 L139.5,150.3 L145.2,149.9 L150.5,150.0 L156.2,150.1 L162.1,149.8 L167.9,148.9 L173.9,147.9 L179.3,146.9 L185.3,145.8 L191.2,145.1 L196.7,144.9 L202.0,145.0 L207.6,145.1 L212.9,145.8 L218.2,146.6 L224.0,146.9 L229.6,147.2 L234.9,147.5 L240.4,148.2 L246.6,149.4 L252.2,150.8 L257.9,152.3 L264.2,153.5 L269.7,154.2 L275.9,154.7 L281.6,155.0 L287.0,154.8 L292.4,154.9 L297.7,155.4 L303.7,156.3 L309.6,157.2 L315.1,157.6 L320.8,157.4 L326.0,157.0 L332.1,156.5 L338.0,156.3 L343.3,156.5 L349.3,157.3 L355.0,157.9 L360.5,158.2 L366.1,158.2 L371.5,157.5 L377.1,156.7 L382.5,156.1 L388.3,155.7 L393.9,155.5 L400.1,155.7 L406.0,156.1 L411.4,156.5 L417.2,156.7 L423.0,156.7 L428.6,156.4 L434.5,155.7 L440.3,154.8 L446.7,154.1 L452.6,153.8 L459.0,153.8 L465.5,154.1 L471.7,154.4 L477.8,154.7 L484.1,154.9 L489.4,154.8 L494.9,154.5 L500.6,154.0 L506.1,153.5 L512.4,152.8 L518.0,152.2 L524.2,151.8 L530.3,152.2 L535.8,153.0 L541.3,153.9 L547.4,154.9 L552.9,155.5 L558.4,155.6 L564.7,155.5 L570.6,155.3 L576.6,155.2 L582.2,155.4 L588.1,156.0 L593.5,156.9 L599.0,158.0 L604.7,158.9 L610.5,159.4 L616.1,158.8 L621.7,157.9 L627.5,158.0 L632.9,159.1 L638.6,160.3 L644.2,160.2 L649.5,159.4 L655.2,156.3 L660.6,153.4 L666.4,150.9 L672.0,148.0 L677.7,144.2 L683.5,140.1 L689.0,136.5 L694.3,133.9 L700.0,130.6 L705.4,125.3 L711.1,119.3 L716.5,112.1 L721.9,106.0 L727.5,101.0 L733.0,94.9 L738.3,88.6 L743.8,82.6 L749.4,77.5 L755.3,73.1 L760.6,69.2 L766.1,64.7 L771.5,59.5 L777.0,54.0 L782.7,48.2 L788.3,43.3 L793.9,41.0 L799.6,38.2 L805.5,34.7 L811.1,30.3 L816.7,26.2 L822.2,23.5 L827.6,21.1 L833.0,18.0 L838.3,18.2 L844.0,18.3 L849.3,19.0 L854.6,20.5 L860.1,22.4 L865.6,23.8 L871.3,24.2 L877.0,24.2 L882.9,24.8 L888.3,26.8 L893.8,29.3 L899.6,31.7 L905.0,33.3 L910.3,34.3 L916.2,35.2 L921.9,36.3 L927.4,38.0 L932.7,40.4 L938.4,43.2 L943.7,45.2 L949.2,46.3 L954.8,47.1 L960.2,48.7 L965.8,51.7 L971.2,54.9 L976.6,56.9 L981.9,57.4 L987.3,58.1 L992.6,59.7 L998.0,58.3 L1000.0,59.5" fill="none" stroke="url(#g0)" stroke-width="3" vector-effect="non-scaling-stroke"/></g><g class="p1"><path d="M0,170 L0.0,162.6 L5.6,162.0 L10.9,163.3 L16.2,163.2 L21.6,162.3 L27.0,161.4 L32.5,162.3 L37.8,163.0 L43.5,161.8 L49.1,161.0 L54.4,160.7 L59.9,161.4 L65.7,162.1 L71.5,162.1 L77.2,159.9 L82.8,158.2 L88.4,157.2 L94.2,156.7 L99.7,156.5 L105.8,156.4 L111.5,156.0 L116.9,155.5 L122.4,154.6 L128.4,153.3 L133.9,151.7 L139.5,150.3 L145.2,149.9 L150.5,150.0 L156.2,150.1 L162.1,149.8 L167.9,148.9 L173.9,147.9 L179.3,146.9 L185.3,145.8 L191.2,145.1 L196.7,144.9 L202.0,145.0 L207.6,145.1 L212.9,145.8 L218.2,146.6 L224.0,146.9 L229.6,147.2 L234.9,147.5 L240.4,148.2 L246.6,149.4 L252.2,150.8 L257.9,152.3 L264.2,153.5 L269.7,154.2 L275.9,154.7 L281.6,155.0 L287.0,154.8 L292.4,154.9 L297.7,155.4 L303.7,156.3 L309.6,157.2 L315.1,157.6 L320.8,157.4 L326.0,157.0 L332.1,156.5 L338.0,156.3 L343.3,156.5 L349.3,157.3 L355.0,157.9 L360.5,158.2 L366.1,158.2 L371.5,157.5 L377.1,156.7 L382.5,156.1 L388.3,155.7 L393.9,155.5 L400.1,155.7 L406.0,156.1 L411.4,156.5 L417.2,156.7 L423.0,156.7 L428.6,156.4 L434.5,155.7 L440.3,154.8 L446.7,154.1 L452.6,153.8 L459.0,153.8 L465.5,154.1 L471.7,154.4 L477.8,154.7 L484.1,154.9 L489.4,154.8 L494.9,154.5 L500.6,154.0 L506.1,153.5 L512.4,152.8 L518.0,152.2 L524.2,151.8 L530.3,152.2 L535.8,153.0 L541.3,153.9 L547.4,154.9 L552.9,155.5 L558.4,155.6 L564.7,155.5 L570.6,155.3 L576.6,155.2 L582.2,155.4 L588.1,156.0 L593.5,156.9 L599.0,158.0 L604.7,158.9 L610.5,159.4 L616.1,158.8 L621.7,157.9 L627.5,158.0 L632.9,159.1 L638.6,160.3 L644.2,160.2 L649.5,159.4 L655.2,156.3 L660.6,153.4 L666.4,150.9 L672.0,148.0 L677.7,144.2 L683.5,140.1 L689.0,136.5 L694.3,133.9 L700.0,130.6 L705.4,125.3 L711.1,119.3 L716.5,112.1 L721.9,106.0 L727.5,101.0 L733.0,94.9 L738.3,88.6 L743.8,82.6 L749.4,77.5 L755.3,73.1 L760.6,69.2 L766.1,64.7 L771.5,59.5 L777.0,54.0 L782.7,48.2 L788.3,43.3 L793.9,41.0 L799.6,38.2 L805.5,34.7 L811.1,30.3 L816.7,26.2 L822.2,23.5 L827.6,21.1 L833.0,18.0 L838.3,18.2 L844.0,18.3 L849.3,19.0 L854.6,20.5 L860.1,22.4 L865.6,23.8 L871.3,24.2 L877.0,24.2 L882.9,24.8 L888.3,26.8 L893.8,29.3 L899.6,31.7 L905.0,33.3 L910.3,34.3 L916.2,35.2 L921.9,36.3 L927.4,38.0 L932.7,40.4 L938.4,43.2 L943.7,45.2 L949.2,46.3 L954.8,47.1 L960.2,48.7 L965.8,51.7 L971.2,54.9 L976.6,56.9 L981.9,57.4 L987.3,58.1 L992.6,59.7 L998.0,58.3 L1000.0,59.5 L1000,170Z" fill="url(#g1)" opacity=".3"/><path d="M0.0,162.6 L5.6,162.0 L10.9,163.3 L16.2,163.2 L21.6,162.3 L27.0,161.4 L32.5,162.3 L37.8,163.0 L43.5,161.8 L49.1,161.0 L54.4,160.7 L59.9,161.4 L65.7,162.1 L71.5,162.1 L77.2,159.9 L82.8,158.2 L88.4,157.2 L94.2,156.7 L99.7,156.5 L105.8,156.4 L111.5,156.0 L116.9,155.5 L122.4,154.6 L128.4,153.3 L133.9,151.7 L139.5,150.3 L145.2,149.9 L150.5,150.0 L156.2,150.1 L162.1,149.8 L167.9,148.9 L173.9,147.9 L179.3,146.9 L185.3,145.8 L191.2,145.1 L196.7,144.9 L202.0,145.0 L207.6,145.1 L212.9,145.8 L218.2,146.6 L224.0,146.9 L229.6,147.2 L234.9,147.5 L240.4,148.2 L246.6,149.4 L252.2,150.8 L257.9,152.3 L264.2,153.5 L269.7,154.2 L275.9,154.7 L281.6,155.0 L287.0,154.8 L292.4,154.9 L297.7,155.4 L303.7,156.3 L309.6,157.2 L315.1,157.6 L320.8,157.4 L326.0,157.0 L332.1,156.5 L338.0,156.3 L343.3,156.5 L349.3,157.3 L355.0,157.9 L360.5,158.2 L366.1,158.2 L371.5,157.5 L377.1,156.7 L382.5,156.1 L388.3,155.7 L393.9,155.5 L400.1,155.7 L406.0,156.1 L411.4,156.5 L417.2,156.7 L423.0,156.7 L428.6,156.4 L434.5,155.7 L440.3,154.8 L446.7,154.1 L452.6,153.8 L459.0,153.8 L465.5,154.1 L471.7,154.4 L477.8,154.7 L484.1,154.9 L489.4,154.8 L494.9,154.5 L500.6,154.0 L506.1,153.5 L512.4,152.8 L518.0,152.2 L524.2,151.8 L530.3,152.2 L535.8,153.0 L541.3,153.9 L547.4,154.9 L552.9,155.5 L558.4,155.6 L564.7,155.5 L570.6,155.3 L576.6,155.2 L582.2,155.4 L588.1,156.0 L593.5,156.9 L599.0,158.0 L604.7,158.9 L610.5,159.4 L616.1,158.8 L621.7,157.9 L627.5,158.0 L632.9,159.1 L638.6,160.3 L644.2,160.2 L649.5,159.4 L655.2,156.3 L660.6,153.4 L666.4,150.9 L672.0,148.0 L677.7,144.2 L683.5,140.1 L689.0,136.5 L694.3,133.9 L700.0,130.6 L705.4,125.3 L711.1,119.3 L716.5,112.1 L721.9,106.0 L727.5,101.0 L733.0,94.9 L738.3,88.6 L743.8,82.6 L749.4,77.5 L755.3,73.1 L760.6,69.2 L766.1,64.7 L771.5,59.5 L777.0,54.0 L782.7,48.2 L788.3,43.3 L793.9,41.0 L799.6,38.2 L805.5,34.7 L811.1,30.3 L816.7,26.2 L822.2,23.5 L827.6,21.1 L833.0,18.0 L838.3,18.2 L844.0,18.3 L849.3,19.0 L854.6,20.5 L860.1,22.4 L865.6,23.8 L871.3,24.2 L877.0,24.2 L882.9,24.8 L888.3,26.8 L893.8,29.3 L899.6,31.7 L905.0,33.3 L910.3,34.3 L916.2,35.2 L921.9,36.3 L927.4,38.0 L932.7,40.4 L938.4,43.2 L943.7,45.2 L949.2,46.3 L954.8,47.1 L960.2,48.7 L965.8,51.7 L971.2,54.9 L976.6,56.9 L981.9,57.4 L987.3,58.1 L992.6,59.7 L998.0,58.3 L1000.0,59.5" fill="none" stroke="url(#g1)" stroke-width="3" vector-effect="non-scaling-stroke"/></g></svg>
+      <div class="strip" aria-hidden="true"><div class="p0"><span class="e" style="flex:40.1">EV</span><span class="h" style="flex:53.4">HV</span></div><div class="p1"><span class="e" style="flex:7.7">EV</span><span class="h" style="flex:56.7">HV</span><span class="e" style="flex:29.1">EV</span></div></div>
+      <div class="axis" aria-hidden="true"><span>0 km</span><span>94 km</span></div>
+      <dl class="figs" aria-live="polite">
+        <div><dt>Gasolina prevista</dt><dd class="hv"><span id="f-l">3,87</span><small>L</small></dd></div>
+        <div><dt>Batería prevista</dt><dd class="ev"><span id="f-k">8,9</span><small>kWh</small></dd></div>
+        <div><dt>Kilómetros en eléctrico</dt><dd><span id="f-e">37</span><small>km</small></dd></div>
+      </dl>
+    </div>
+    <p class="note">Es un viaje de ejemplo calculado con el planificador de la app: 0,48 litros menos que gastando primero la batería, un 11 %. El ahorro cambia mucho según el viaje. En algunos son unas centésimas de litro, y si el trayecto cabe entero en la batería no hay nada que optimizar.</p>
+  </div>
+</section>
+
+<section class="section" id="pantallas">
+  <div class="inner">
+    <div class="head"><b>02</b><span>Las pantallas</span><span class="road" style="--a:6;--b:4" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="split">
+      <h2>Seis pantallas para ver tu coche por dentro.</h2>
+      <p>Las mismas en el móvil y en Android Auto. En el coche se cambia de una a otra deslizando el dedo.</p>
+    </div>
+    <div class="viewer">
+      <div class="tabs" role="tablist" aria-label="Pantallas de ToyoLink">
+        <button role="tab" id="t-eco" aria-controls="p-eco" aria-selected="true" type="button">Eco</button>
+        <button role="tab" id="t-sport" aria-controls="p-sport" aria-selected="false" tabindex="-1" type="button">Sport</button>
+        <button role="tab" id="t-flujo" aria-controls="p-flujo" aria-selected="false" tabindex="-1" type="button">Flujo</button>
+        <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1" type="button">Plan</button>
+        <button role="tab" id="t-ruta" aria-controls="p-ruta" aria-selected="false" tabindex="-1" type="button">Ruta</button>
+        <button role="tab" id="t-mapa" aria-controls="p-mapa" aria-selected="false" tabindex="-1" type="button">Mapa</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p-eco" aria-labelledby="t-eco">
+        <div class="screen"><img src="assets/eco.webp" srcset="assets/eco-800.webp 800w, assets/eco.webp 1600w" sizes="(max-width:1020px) 92vw, 760px" width="1600" height="900" loading="lazy" alt="Pantalla Eco: modo EV, potencia, motores, autonomía eléctrica, consumo y resumen del viaje."></div>
+        <div><h3>Todo de un vistazo</h3><p>El modo en el que vas, la potencia y el siguiente cambio del plan, en grande.</p><ul><li>Qué parte de la frenada se recupera y cuál se va en los discos</li><li>Gasolina y electricidad juntas, en €/100 km</li><li>Autonomía eléctrica según tu forma de conducir y tu ruta</li></ul></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-sport" aria-labelledby="t-sport" hidden>
+        <div class="screen"><img src="assets/sport.webp" srcset="assets/sport-800.webp 800w, assets/sport.webp 1600w" sizes="(max-width:1020px) 92vw, 760px" width="1600" height="900" loading="lazy" alt="Pantalla Sport: cuentavueltas, velocidad, potencia, par, fuerza G, reparto entre ejes y temperaturas."></div>
+        <div><h3>Potencia, par y tracción</h3><p>El cuadro que le falta a un coche con tres motores.</p><ul><li>Fuerza G y reparto entre el eje delantero y el trasero</li><li>Agua, aceite, inversor, batería y transeje, en grados</li><li>Mapa con zoom que cambia según la velocidad, si quieres</li></ul></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-flujo" aria-labelledby="t-flujo" hidden>
+        <div class="screen"><img src="assets/flujo.webp" srcset="assets/flujo-800.webp 800w, assets/flujo.webp 1600w" sizes="(max-width:1020px) 92vw, 760px" width="1600" height="900" loading="lazy" alt="Pantalla Flujo: esquema de la energía entre gasolina, batería, motores, ruedas y clima."></div>
+        <div><h3>Por dónde va la energía</h3><p>Un esquema animado de gasolina, batería, motores y clima. Cuanto más gruesa es la línea, más kilovatios pasan.</p><ul><li>De dónde sale la potencia que llega a las ruedas</li><li>Cuánto gasta el climatizador, ahora y en todo el viaje</li></ul></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-plan" aria-labelledby="t-plan" hidden>
+        <div class="screen"><img src="assets/plan.webp" srcset="assets/plan-800.webp 800w, assets/plan.webp 1600w" sizes="(max-width:1020px) 92vw, 760px" width="1600" height="900" loading="lazy" alt="Pantalla Plan: siguiente cambio a HV en 2,7 km, perfil de la ruta con tramos EV y HV, ahorro y consumo previstos."></div>
+        <div><h3>Qué modo toca y hasta cuándo</h3><p>Tu ruta con el relieve, la velocidad y los tramos en eléctrico y en híbrido.</p><ul><li>Kilómetros que faltan para el próximo cambio</li><li>Gasolina, batería y coste previstos, con su margen de error</li><li>Retenciones en el punto del camino donde están</li></ul></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-ruta" aria-labelledby="t-ruta" hidden>
+        <div class="screen"><img src="assets/ruta.webp" srcset="assets/ruta-800.webp 800w, assets/ruta.webp 1600w" sizes="(max-width:1020px) 92vw, 760px" width="1600" height="900" loading="lazy" alt="Pantalla Ruta: tiempo, llegada, coste, temperatura, desnivel y kilómetros por velocidad."></div>
+        <div><h3>El viaje en cifras</h3><p>Lo que queda, cuándo llegas y lo que va a costar.</p><ul><li>Desnivel y temperatura de todo el recorrido</li><li>Kilómetros a cada velocidad y en qué modo</li><li>Qué cambiaría si eligieras la otra ruta</li></ul></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-mapa" aria-labelledby="t-mapa" hidden>
+        <div class="screen"><img src="assets/mapa.webp" srcset="assets/mapa-800.webp 800w, assets/mapa.webp 1600w" sizes="(max-width:1020px) 92vw, 760px" width="1600" height="900" loading="lazy" alt="Pantalla Mapa: recorrido completo coloreado por modo, con la posición del coche y la ruta alternativa."></div>
+        <div><h3>El recorrido entero</h3><p>La ruta a pantalla completa, en verde donde toca eléctrico y en ámbar donde toca híbrido.</p><ul><li>Tu posición y el siguiente cambio de modo</li><li>Retenciones y rutas alternativas sobre el dibujo</li></ul></div>
+      </div>
+    </div>
+    <p class="fine">Capturas hechas con las pantallas reales de la app y datos de ejemplo.</p>
+  </div>
+</section>
+
+<section class="section band" id="plan">
+  <div class="inner">
+    <div class="head"><b>03</b><span>El planificador</span><span class="road" style="--a:3;--b:7" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="split">
+      <h2>Pones el destino. ToyoLink hace las cuentas.</h2>
+      <p>El botón lo pulsas siempre tú: la app aconseja y no toca el coche.</p>
+    </div>
+    <div class="plan">
+      <div class="phone"><img src="assets/movil-plan.webp" width="780" height="1688" loading="lazy" alt="La pestaña Plan en el móvil: buscador de destino, rutas rápida y económica y el plan elegido."></div>
+      <div>
+        <ol class="steps">
+          <li><h3>Di adónde vas</h3><p>Escríbelo, comparte el sitio desde Google Maps o, en Android Auto, dilo en voz alta. Puedes pedir ida y vuelta, y con cuánta batería quieres llegar.</p></li>
+          <li><h3>Elige la ruta</h3><p>Cada una sale con su tiempo, su distancia y su coste sumando gasolina, electricidad y peaje estimado.</p></li>
+          <li><h3>Conduce y escucha</h3><p>«Pasa a HV ahora.» La voz te avisa cuando toca cambiar. Si la batería real se aparta de lo previsto, el plan se rehace.</p></li>
+        </ol>
+        <ul class="tags"><li>Tiene en cuenta</li><li>Distancia</li><li>Velocidad</li><li>Tráfico</li><li>Desnivel</li><li>Temperatura</li><li>Sol</li><li>Viento</li><li>Lluvia</li><li>Climatizador</li><li>Arranques en frío</li></ul>
+      </div>
+    </div>
+    <div class="routes">
+      <div class="screen"><img src="assets/elegir.webp" srcset="assets/elegir-800.webp 800w, assets/elegir.webp 1600w" sizes="(max-width:1020px) 92vw, 690px" width="1600" height="900" loading="lazy" alt="Elección de ruta: la rápida, 1 h 10 y 7,39 €; la económica, 8 minutos más y 2,90 € menos."></div>
+      <dl class="deflist">
+        <div><dt>Rápida</dt><dd>La que antes llega, con el tráfico del momento.</dd></div>
+        <div><dt>Sencilla</dt><dd>Menos ciudad, menos giros y menos rotondas.</dd></div>
+        <div><dt>Económica</dt><dd>La más barata en gasolina, luz y peaje.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ruta">
+  <div class="inner">
+    <div class="head"><b>04</b><span>En ruta</span><span class="road" style="--a:7;--b:3" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="split">
+      <h2>Te avisa antes, no cuando ya ha pasado.</h2>
+      <p>Avisos en pantalla y por voz según lo que viene en tu camino. Los consejos de conducción se apagan uno a uno.</p>
+    </div>
+    <div class="road-grid">
+      <article class="card wide"><div class="chip"><img src="assets/aviso-eco.webp" width="886" height="272" loading="lazy" alt="Aviso: «Levanta ya. Salida en 400 m, la regeneración lo recupera todo»."></div><h3>Asistente eco</h3><p>Cuándo levantar el pie para que la frenada vuelva a la batería, cuándo dejarle hueco porque viene una bajada larga y a qué velocidad máxima llegas en eléctrico.</p></article>
+      <article class="card wide"><div class="chip"><img src="assets/aviso-guia.webp" width="886" height="300" loading="lazy" alt="Aviso: «1,2 km, salida 172, A-397, Ronda»."></div><h3>Desvíos importantes</h3><p>Te guía en salidas y enlaces. Para callejear le pasas el destino a Google Maps con un botón, y los avisos de EV y HV siguen sonando.</p></article>
+      <article class="card"><div class="chip"><div class="two"><img src="assets/aviso-radar.webp" width="302" height="312" loading="lazy" alt="Aviso de radar fijo."><img src="assets/aviso-tramo.webp" width="302" height="360" loading="lazy" alt="Aviso de radar de tramo con la velocidad media."></div></div><h3>Radares</h3><p>Fijos y de tramo, con datos públicos de la DGT. En los de tramo ves la media que llevas. No incluye Cataluña, País Vasco ni radares móviles.</p></article>
+      <article class="card"><h3>Gasolineras</h3><p>Si no llegas con la reserva que has puesto, lo sabes antes de salir. Las ordena por lo que cuesta de verdad llenar: precio del Ministerio, desvío y tiempo.</p><p>Descarta las que estarán cerradas cuando pases y apunta cada repostaje. Por ahora, solo gasolina 95.</p></article>
+      <article class="card"><h3>Tráfico e incidencias</h3><p>Con una clave gratuita de TomTom revisa el tráfico durante el viaje y cambia de ruta si ahorras 3 minutos o más.</p><p>De la DGT recoge cortes, accidentes, obras, hielo, nieve y cadenas en tu ruta y en tu sentido.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="voz">
+  <div class="inner">
+    <div class="head"><b>05</b><span>Por voz</span><span class="road" style="--a:5;--b:5" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="voice">
+      <div>
+        <h2>Pídeselo como se lo dirías a tu copiloto.</h2>
+        <p>Una frase basta para poner el destino, las condiciones del viaje o una parada para repostar.</p>
+        <p>No está siempre escuchando: solo cuando tú abres el micrófono. Las órdenes habladas funcionan en Android Auto con una clave gratuita de Gemini, y son opcionales.</p>
+      </div>
+      <ul class="says"><li>«Llévame a Cuenca sin peajes y llega con 20 km de batería»</li><li>«Quiero repostar en ruta»</li><li>«Por la más barata»</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="viajes">
+  <div class="inner">
+    <div class="head"><b>06</b><span>Tus viajes</span><span class="road" style="--a:8;--b:2" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="split">
+      <h2>Cada viaje que haces afina el siguiente.</h2>
+      <p>Subes al coche y ToyoLink se conecta y graba sola. Al llegar compara lo previsto con lo real y corrige: tu ritmo, tu consumo a cada velocidad, el clima, el arranque en frío y la capacidad de la batería.</p>
+    </div>
+    <div class="phones" tabindex="0" role="group" aria-label="Capturas de la pestaña Viajes">
+      <figure><div class="phone"><img src="assets/movil-viajes.webp" width="780" height="1688" loading="lazy" alt="Histórico del mes: kilómetros, porcentaje en eléctrico, consumos y gasto."></div><figcaption><b>El mes en números</b>Kilómetros, parte en eléctrico, consumos y coste.</figcaption></figure>
+      <figure><div class="phone"><img src="assets/movil-lista.webp" width="780" height="1688" loading="lazy" alt="Lista de viajes con lo previsto y lo real de cada uno."></div><figcaption><b>Previsto y real</b>Cada viaje, con lo que decía el plan y lo que pasó.</figcaption></figure>
+      <figure><div class="phone"><img src="assets/movil-viaje.webp" width="780" height="1688" loading="lazy" alt="Detalle de un viaje: recorrido coloreado y gráfica de velocidad."></div><figcaption><b>El recorrido</b>En verde con el motor apagado, en ámbar encendido.</figcaption></figure>
+      <figure><div class="phone"><img src="assets/movil-aprende.webp" width="780" height="1688" loading="lazy" alt="Gráfica de aprendizaje: el margen de error se estrecha viaje a viaje."></div><figcaption><b>Cuánto acierta</b>El error de la app, viaje a viaje. Al principio es mayor.</figcaption></figure>
+    </div>
+    <p class="fine">Datos de ejemplo.</p>
+  </div>
+</section>
+
+<section class="section band" id="necesitas">
+  <div class="inner">
+    <div class="head"><b>07</b><span>Qué necesitas</span><span class="road" style="--a:4;--b:6" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="split">
+      <h2>Tu coche, un adaptador y tu móvil.</h2>
+      <p>Lo configuras una vez. Después se pone en marcha cada vez que subes al coche.</p>
+    </div>
+    <div class="need">
+      <div class="card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16v-4l2-1L7 6.5h8.5L19 11l2.5 1.2V16z"/><path d="M4.5 11H19M11.5 6.5V11"/><circle cx="7" cy="16.5" r="2" fill="#0d1218"/><circle cx="17" cy="16.5" r="2" fill="#0d1218"/></svg><h3>Una RAV4 PHEV</h3><p>Hecha y probada con una Toyota RAV4 híbrida enchufable española de 2025. En otros modelos no se ha probado.</p></div>
+      <div class="card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18l-2.4 10H5.4z"/><path d="M7.5 10.5h.01M10.5 10.5h.01M13.5 10.5h.01M16.5 10.5h.01M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01" stroke-width="2.2"/></svg><h3>Un adaptador OBD</h3><p>Bluetooth y compatible con ELM327, LE o clásico. Probada con un vLinker FD+. Los de wifi o cable no sirven.</p></div>
+      <div class="card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><h3>Un móvil Android</h3><p>Android 8 o superior. Para vincular el adaptador con el móvil, Android 13. No hay versión para iPhone.</p></div>
+      <div class="card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 8l3.5 6L12 12.6 8.5 14z"/></svg><h3>Si quieres, más</h3><p>Android Auto para verla en la pantalla del coche, y claves gratuitas de TomTom (tráfico en directo) y Gemini (órdenes por voz).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="confianza">
+  <div class="inner">
+    <div class="head"><b>08</b><span>Con tranquilidad</span><span class="road" style="--a:9;--b:1" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="two-col">
+      <article class="card"><h3>Solo lee.</h3><p>Los comandos de escritura y los de diagnóstico que actúan sobre el coche están bloqueados en el código. ToyoLink no cambia de modo, no borra averías y no modifica nada.</p></article>
+      <article class="card"><h3>Sin cuenta. Tus viajes, en tu móvil.</h3><p>No hay que registrarse. Los viajes y lo aprendido se guardan en el teléfono. Para calcular rutas, buscar sitios y mirar el tiempo consulta servicios externos, que reciben los puntos necesarios. <a class="link" href="privacidad/">Qué se envía y a quién</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="preguntas">
+  <div class="inner">
+    <div class="head"><b>09</b><span>Preguntas</span><span class="road" style="--a:5;--b:5" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="split"><h2>Lo que conviene saber antes.</h2></div>
+    <div class="faq">
+      <details open><summary>¿Cambia sola de eléctrico a híbrido?</summary><p>No. Te avisa por voz y en pantalla, y el botón lo pulsas tú.</p></details>
+      <details><summary>¿Cuánto voy a ahorrar?</summary><p>Depende del viaje. Se nota más cuando la batería no llega para todo y la ruta mezcla tramos muy distintos, como autovía y montaña. En rutas uniformes puede quedarse en centésimas de litro, y en trayectos cortos que caben en la batería no hay ahorro posible. La cifra que ves en la app es siempre una estimación.</p></details>
+      <details><summary>¿Son datos reales del coche?</summary><p>La mayoría se leen del coche. Algunos los calcula la app: la salud de la batería, las pérdidas, el generador y la parte de la frenada que hacen los discos.</p></details>
+      <details><summary>¿Puedo probarla sin adaptador?</summary><p>Sí. Trae un viaje grabado de ejemplo que se reproduce en las pantallas del móvil a velocidad ×1, ×4 o ×10.</p></details>
+      <details><summary>¿Funciona sin las claves de TomTom y Gemini?</summary><p>Sí. Sin TomTom hay rutas y plan, pero no tráfico en directo. Sin Gemini no hay órdenes por voz, y los avisos hablados siguen funcionando.</p></details>
+      <details><summary>¿Tiene algo para quien quiera hurgar más?</summary><p>Lectura en vivo de las señales que elijas, una sonda que prueba unos 220 códigos del coche y te dice cuáles responden, una consola OBD de solo lectura y exportación de los viajes a CSV.</p></details>
+      <details><summary>¿Es una app oficial de Toyota?</summary><p>No. Es un proyecto independiente de Rubén Soro, sin relación con Toyota.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="inner">
+    <img src="assets/icono.svg" width="84" height="84" alt="">
+    <h2>Próximamente en Google Play.</h2>
+    <p>Si tienes una RAV4 enchufable y quieres saber cuándo sale, escríbeme y te aviso.</p>
+    <div class="actions"><a class="button primary" href="mailto:rsoroesteban@gmail.com?subject=Av%C3%ADsame%20cuando%20salga%20ToyoLink">Avísame por correo</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>ToyoLink es una app independiente. No es oficial ni está afiliada, patrocinada o aprobada por Toyota. Toyota, RAV4, Android Auto, Google Play, Google Maps, TomTom, Gemini y el resto de marcas pertenecen a sus propietarios.</p>
+    <nav aria-label="Pie"><a href="https://rubensoro.es/">rubensoro.es</a><a href="https://truelift.es/">TrueLift</a><a href="https://rubensoro.es/aviso-legal.html">Aviso legal</a><a href="privacidad/">Privacidad</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Vídeo de la portada: respeta «reducir movimiento» y se puede parar.
+  const v = $('#flujo'), b = $('#play'), icon = $('path', b);
+  const paint = () => {
+    icon.setAttribute('d', v.paused ? 'M4 2l10 6-10 6z' : 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z');
+    b.setAttribute('aria-label', v.paused ? 'Reproducir la animación' : 'Pausar la animación');
+  };
+  v.addEventListener('play', paint); v.addEventListener('pause', paint);
+  b.addEventListener('click', () => v.paused ? v.play() : v.pause());
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  paint();
+
+  // Batería primero / con ToyoLink (mismo viaje, calculado con el planificador de la app).
+  const trip = $('#viaje'), data = [['4,35', '8,6', '40'], ['3,87', '8,9', '37']];
+  $$('.seg button', trip).forEach(x => x.addEventListener('click', () => {
+    trip.dataset.plan = x.dataset.p;
+    $$('.seg button', trip).forEach(y => y.setAttribute('aria-pressed', y === x));
+    ['l', 'k', 'e'].forEach((k, i) => $('#f-' + k).textContent = data[x.dataset.p][i]);
+  }));
+
+  // Pestañas de las seis pantallas.
+  const tabs = $$('[role=tab]');
+  const pick = (t, focus) => {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      $('#' + x.getAttribute('aria-controls')).hidden = !on;
+    });
+    const l = t.parentElement; l.scrollTo({ left: t.offsetLeft - l.offsetLeft - (l.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    if (focus) t.focus({ preventScroll: true });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n !== undefined) { e.preventDefault(); pick(tabs[(n + tabs.length) % tabs.length], true); }
+    });
+  });
+}
+</script>
+</body>
+</html>
